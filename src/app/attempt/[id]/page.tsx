@@ -13,6 +13,7 @@ import {
   ThumbsUp,
   Trash2,
   TriangleAlert,
+  Zap,
 } from "lucide-react";
 import LinkButton from "@/components/LinkButton";
 import Link from "next/link";
@@ -23,7 +24,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { getAttempt } from "@/lib/store/attempts";
 import { findKata } from "@/lib/store/library";
-import { dimensions, studyPages } from "@/lib/ai/rubric";
+import { dimensions, obstacleDimension, studyPages } from "@/lib/ai/rubric";
 import { SCORE_MAX } from "@/lib/ai/score";
 import { PERCENT } from "@/lib/utils";
 
@@ -36,6 +37,7 @@ const dimensionIcons: Record<string, LucideIcon> = {
   data_communication: ArrowLeftRight,
   tradeoffs: Scale,
   risks: TriangleAlert,
+  obstacle: Zap,
 };
 
 /**
@@ -48,7 +50,8 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
   const attempt = await getAttempt(id);
   if (!attempt) notFound();
   const kata = await findKata(attempt.kataId);
-  const { review } = attempt;
+  const { review, obstacle } = attempt;
+  const shownDimensions = obstacle ? [...dimensions, obstacleDimension] : dimensions;
 
   return (
     <main className="mx-auto w-full max-w-3xl space-y-8 px-6 py-10 text-sm leading-relaxed">
@@ -74,8 +77,19 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
         <AlertDescription>{review.top_risk}</AlertDescription>
       </Alert>
 
+      {obstacle && (
+        <Alert>
+          <Zap />
+          <AlertTitle>Obstacle: {obstacle.title}</AlertTitle>
+          <AlertDescription>
+            <p>{obstacle.situation}</p>
+            <p>{obstacle.design_question}</p>
+          </AlertDescription>
+        </Alert>
+      )}
+
       <section className="grid gap-4">
-        {dimensions.map(({ id: dimensionId, label }) => {
+        {shownDimensions.map(({ id: dimensionId, label }) => {
           const result = review.dimensions.find((dimension) => dimension.id === dimensionId);
           if (!result) return null;
           const Icon = dimensionIcons[dimensionId];

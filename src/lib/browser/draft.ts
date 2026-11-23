@@ -1,3 +1,5 @@
+import { isObstacle, type Obstacle } from "@/lib/ai/obstacle";
+
 /**
  * The work in progress on a kata. It is saved in the browser, for each kata, until the
  * user clears it.
@@ -8,6 +10,8 @@ export type Draft = {
   style: string;
   rationale: string;
   scene: { elements: unknown[]; files: Record<string, unknown> };
+  // The obstacle from the wheel, if the person spun it.
+  obstacle?: Obstacle;
   // The time of the last save.
   savedAt?: string;
 };
@@ -33,6 +37,7 @@ export function loadDraft(kataId: string): Draft | null {
       style: String(saved.style ?? ""),
       rationale: String(saved.rationale ?? ""),
       scene: { elements: saved.scene?.elements ?? [], files: saved.scene?.files ?? {} },
+      obstacle: isObstacle(saved.obstacle) ? saved.obstacle : undefined,
       savedAt: typeof saved.savedAt === "string" ? saved.savedAt : undefined,
     };
   } catch {

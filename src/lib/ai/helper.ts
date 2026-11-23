@@ -1,3 +1,4 @@
+import type { Obstacle } from "./obstacle";
 import type { SceneElement } from "./scene";
 
 /** One message in the chat with the helper: from the person, or from the helper. */
@@ -13,6 +14,7 @@ export type HelperContext =
       characteristics: string;
       style: string;
       rationale: string;
+      obstacle?: Obstacle;
       elements: SceneElement[];
     }
   | { kind: "board"; title: string; notes: string; elements: SceneElement[] };

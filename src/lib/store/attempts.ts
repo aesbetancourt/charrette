@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { Obstacle } from "@/lib/ai/obstacle";
 import type { Review } from "@/lib/ai/rubric";
 import { timeId } from "@/lib/random-id";
 import { SCORE_MAX, SCORE_MIN } from "@/lib/ai/score";
@@ -23,6 +24,8 @@ export type Attempt = {
   characteristics: string;
   style: string;
   rationale: string;
+  // The obstacle from the wheel that the review graded, if the attempt had one.
+  obstacle?: Obstacle;
   review: Review;
   overall: number;
   // The model that wrote the review.

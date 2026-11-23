@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  isObstacle,
+  MAX_AVOIDED_OBSTACLES,
+  MAX_OBSTACLE_TITLE,
+  type Obstacle,
+} from "@/lib/ai/obstacle";
 import { tourIds } from "@/lib/content/tours";
 import { modes, speechEngines } from "@/lib/store/settings";
 import { HTTP } from "@/lib/http-status";
@@ -58,6 +64,7 @@ const sceneElement = z.looseObject({
   groupIds: z.array(z.string()).optional(),
 });
 const elements = z.array(sceneElement).max(MAX_ELEMENTS);
+const obstacle = z.custom<Obstacle>(isObstacle, "The obstacle is not valid.");
 
 /** The body of POST /api/review: one kata attempt to review, with the diagram as a PNG. */
 export const reviewRequest = z.object({
@@ -67,11 +74,18 @@ export const reviewRequest = z.object({
   characteristics: text,
   style: text,
   rationale: text,
+  obstacle: obstacle.optional(),
   diagramPng: z.string().max(MAX_PNG).startsWith("data:image/png;base64,"),
   elements,
 });
 /** One kata attempt to review, as `reviewRequest` checks it. */
 export type ReviewRequest = z.infer<typeof reviewRequest>;
+
+/** The body of POST /api/obstacle: the kata, and the titles of the obstacles to avoid. */
+export const obstacleRequest = z.object({
+  kataId: id,
+  avoid: z.array(z.string().max(MAX_OBSTACLE_TITLE)).max(MAX_AVOIDED_OBSTACLES).default([]),
+});
 
 /** The body of POST /api/chat: the work in a kata or on a board, and the help chat so far. */
 export const chatRequest = z.object({
@@ -84,6 +98,7 @@ export const chatRequest = z.object({
       characteristics: text,
       style: text,
       rationale: text,
+      obstacle: obstacle.optional(),
       elements,
     }),
     z.object({ kind: z.literal("board"), title: text, notes, elements }),

@@ -12,7 +12,10 @@ export const dimensions = [
   { id: "risks", label: "Risks" },
 ] as const;
 
-type DimensionId = (typeof dimensions)[number]["id"];
+/** The extra dimension of an attempt with an obstacle from the wheel. */
+export const obstacleDimension = { id: "obstacle", label: "Response to the obstacle" } as const;
+
+type DimensionId = (typeof dimensions)[number]["id"] | typeof obstacleDimension.id;
 
 /** The review of an attempt: a summary, a score for each dimension, strengths, and risks. */
 export type Review = {
@@ -69,3 +72,37 @@ export const reviewSchema = {
     defense_questions: { type: "array", items: { type: "string" } },
   },
 };
+
+const dimensionItems = reviewSchema.properties.dimensions.items;
+
+/** The JSON Schema of a review of an attempt with an obstacle. It allows the extra dimension. */
+export const obstacleReviewSchema = {
+  ...reviewSchema,
+  properties: {
+    ...reviewSchema.properties,
+    dimensions: {
+      ...reviewSchema.properties.dimensions,
+      items: {
+        ...dimensionItems,
+        properties: {
+          ...dimensionItems.properties,
+          id: {
+            type: "string",
+            enum: [...dimensions.map((dimension) => dimension.id), obstacleDimension.id],
+          },
+        },
+      },
+    },
+  },
+};
+
+/**
+ * Check that a review has a score for the obstacle.
+ * @param review The review from the model.
+ * @returns True when the review has the obstacle dimension.
+ * @example
+ * if (!hasObstacleScore(review)) throw new Error("The model did not grade the obstacle.");
+ */
+export function hasObstacleScore(review: Review): boolean {
+  return review.dimensions.some((dimension) => dimension.id === obstacleDimension.id);
+}

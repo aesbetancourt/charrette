@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import HelpChat from "@/components/HelpChat";
 import KataClock from "@/components/KataClock";
+import ObstacleWheel from "@/components/ObstacleWheel";
 import ProblemText from "@/components/ProblemText";
 import SidePanel from "@/components/SidePanel";
 import StyleLessonBody from "@/components/StyleLessonBody";
@@ -49,6 +50,7 @@ import { saveClock } from "@/lib/browser/kata-clock";
 import type { Kata } from "@/lib/content/katas";
 import { loadNotesHtml, saveNotesHtml } from "@/lib/browser/kata-notes";
 import { notesText } from "@/lib/notes-html";
+import type { Obstacle } from "@/lib/ai/obstacle";
 import { slimElements } from "@/lib/ai/scene";
 import {
   characteristics as glossary,
@@ -133,6 +135,8 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
 
   const [style, setStyle] = useState("");
   const [rationale, setRationale] = useState("");
+  const [obstacle, setObstacle] = useState<Obstacle | undefined>(undefined);
+  const [isSpinning, setIsSpinning] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // The saved work on this kata. "undefined" means that it is not read yet.
@@ -144,7 +148,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
   // The version of the drawing at the last change. See sceneVersion.
   const lastVersion = useRef(-1);
   // The newest answers, for a save that starts after a delay.
-  const latest = useRef({ scope, selected, style, rationale, notes });
+  const latest = useRef({ scope, selected, style, rationale, notes, obstacle });
   // The drawing from the saved work. A save uses it while the canvas is not open yet.
   const savedScene = useRef<Draft["scene"]>({ elements: [], files: {} });
 
@@ -164,24 +168,27 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
         style: saved.style,
         rationale: saved.rationale,
         notes: latest.current.notes,
+        obstacle: saved.obstacle,
       };
       savedScene.current = saved.scene;
       setScope(saved.scope);
       setSelected(saved.selected);
       setStyle(saved.style);
       setRationale(saved.rationale);
+      setObstacle(saved.obstacle);
     }
     setDraft(saved);
     /* oxlint-enable react/set-state-in-effect */
   }, [kata.id]);
 
   const save = useCallback(() => {
-    const { scope, selected, style, rationale } = latest.current;
+    const { scope, selected, style, rationale, obstacle } = latest.current;
     const ok = saveDraft(kata.id, {
       scope,
       selected,
       style,
       rationale,
+      obstacle,
       scene: api.current
         ? { elements: [...api.current.getSceneElements()], files: { ...api.current.getFiles() } }
         : savedScene.current,
@@ -200,7 +207,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
   // Save when an answer changes. Do not save before the saved work is read.
   useEffect(() => {
     const before = latest.current;
-    latest.current = { scope, selected, style, rationale, notes };
+    latest.current = { scope, selected, style, rationale, notes, obstacle };
     if (draft === undefined) return;
     // The editor saves the notes itself. A change in the notes still saves the draft,
     // so the home page can show this kata as in progress.
@@ -209,11 +216,12 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
       before.selected !== selected ||
       before.style !== style ||
       before.rationale !== rationale ||
-      before.notes !== notes
+      before.notes !== notes ||
+      before.obstacle !== obstacle
     ) {
       changed();
     }
-  }, [scope, selected, style, rationale, notes, draft, changed]);
+  }, [scope, selected, style, rationale, notes, obstacle, draft, changed]);
 
   // Save immediately when the user leaves the site, or closes the tab, with a planned save.
   useEffect(() => {
@@ -245,11 +253,20 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
     saveClock(kata.id, null);
     api.current = null;
     savedScene.current = { elements: [], files: {} };
-    latest.current = { scope: "", selected: [], style: "", rationale: "", notes: "" };
+    latest.current = {
+      scope: "",
+      selected: [],
+      style: "",
+      rationale: "",
+      notes: "",
+      obstacle: undefined,
+    };
     setScope("");
     setSelected(latest.current.selected);
     setStyle("");
     setRationale("");
+    setObstacle(undefined);
+    setIsSpinning(false);
     setNotes("");
     setDraft(null);
     lastVersion.current = -1;
@@ -313,6 +330,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
           .join("\n"),
         style,
         rationale,
+        obstacle,
         diagramPng: await blobToDataUrl(blob),
         elements,
       });
@@ -565,6 +583,26 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
               onChange={(event) => setRationale(event.target.value)}
             />
           </section>
+
+          <section className="space-y-2">
+            <StepHeading
+              number={6}
+              title="Wheel of obstacles (optional)"
+              hint="After your first design, spin to get a new event that fits this kata. Change your design or explain why it holds. The review grades your response."
+            />
+            <ObstacleWheel
+              key={round}
+              kataId={kata.id}
+              obstacle={obstacle}
+              isLocked={busy}
+              isSpinning={isSpinning}
+              hasDesign={() =>
+                (api.current?.getSceneElements() ?? savedScene.current.elements).length > 0
+              }
+              onObstacleChange={setObstacle}
+              onSpinningChange={setIsSpinning}
+            />
+          </section>
         </div>
 
         <div className="space-y-3 border-t p-4">
@@ -574,7 +612,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
-          <Button onClick={submit} disabled={busy} size="lg" className="w-full">
+          <Button onClick={submit} disabled={busy || isSpinning} size="lg" className="w-full">
             {busy ? <LoaderCircle className="animate-spin" /> : <Send />}
             {busy ? "The review is in progress. This can take a minute." : "Submit for review"}
           </Button>
@@ -673,6 +711,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
             .join("\n"),
           style,
           rationale,
+          obstacle,
           elements: slimElements(api.current?.getSceneElements() ?? []),
         })}
       />

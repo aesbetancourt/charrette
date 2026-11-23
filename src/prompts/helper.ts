@@ -3,6 +3,7 @@ import type { ChatMessage, HelperContext } from "@/lib/ai/helper";
 import type { Kata } from "@/lib/content/katas";
 import { describeScene, type SceneElement } from "@/lib/ai/scene";
 import { lessons } from "@/lib/content/lesson-reader";
+import { obstacleBlock } from "@/prompts/obstacle";
 
 // The help chat next to the canvas. In a kata it is a tutor that does not give the design.
 // On a free board it answers directly. The output must match helperSchema in lib/ai/helper.ts.
@@ -71,7 +72,7 @@ Requirements:
 ${bulletList(kata?.requirements ?? [])}
 Constraints:
 ${bulletList(kata?.constraints ?? [])}
-</kata>
+</kata>${obstacleBlock(context.obstacle)}
 
 <their_work_so_far>
 Private notes they wrote while thinking (rough, not graded):

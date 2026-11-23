@@ -3,16 +3,20 @@ import path from "node:path";
 import { createAttemptDir, overallScore, saveAttempt } from "@/lib/store/attempts";
 import { runModel } from "@/lib/ai/model";
 import { findKata } from "@/lib/store/library";
-import { reviewSchema, type Review } from "@/lib/ai/rubric";
+import { hasObstacleScore, obstacleReviewSchema, reviewSchema, type Review } from "@/lib/ai/rubric";
 import { readBody, reviewRequest } from "@/lib/requests";
-import { buildReviewPrompt, reviewerSystemPrompt } from "@/prompts/review";
+import {
+  buildReviewPrompt,
+  reviewerObstacleSystemPrompt,
+  reviewerSystemPrompt,
+} from "@/prompts/review";
 import { HTTP } from "@/lib/http-status";
 
 /**
  * Review an attempt at a kata with the AI model. Save the diagram, the scene, and the review
  * as a new attempt.
  * @param request The request. Its body has the kata ID, the diagram as a PNG data URL, the
- * scene elements, and the answers of the attempt.
+ * scene elements, the answers of the attempt, and an optional obstacle.
  * @returns The `id` of the new attempt. 400 when the body is not valid or the diagram is
  * missing, 404 when the kata is not known, 502 when the model fails.
  */
@@ -35,11 +39,14 @@ export async function POST(request: Request) {
   try {
     const { output, model } = await runModel({
       prompt: buildReviewPrompt(kata, submission),
-      systemPrompt: reviewerSystemPrompt,
-      schema: reviewSchema,
+      systemPrompt: submission.obstacle ? reviewerObstacleSystemPrompt : reviewerSystemPrompt,
+      schema: submission.obstacle ? obstacleReviewSchema : reviewSchema,
       imagePath: path.join(dir, "diagram.png"),
     });
     const review = output as Review;
+    if (submission.obstacle && !hasObstacleScore(review)) {
+      throw new Error("The model did not grade the obstacle. Submit again.");
+    }
     await saveAttempt({
       id,
       kataId: kata.id,
@@ -49,6 +56,7 @@ export async function POST(request: Request) {
       characteristics: submission.characteristics,
       style: submission.style,
       rationale: submission.rationale,
+      obstacle: submission.obstacle,
       review,
       overall: overallScore(review),
       reviewer: model,

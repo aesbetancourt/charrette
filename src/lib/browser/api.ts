@@ -1,5 +1,6 @@
 import type { Grade } from "@/lib/ai/drill-grade";
 import type { InsightsStatus } from "@/lib/ai/insights-job";
+import type { Obstacle } from "@/lib/ai/obstacle";
 import type { ChatMessage, HelperContext } from "@/lib/ai/helper";
 import type { SearchItem } from "@/lib/content/search";
 import type { ReviewRequest } from "@/lib/requests";
@@ -118,6 +119,19 @@ export function reviewAttempt(
   attempt: Omit<ReviewRequest, "elements"> & { elements: readonly object[] },
 ): Promise<{ id: string }> {
   return json("POST", "/api/review", { body: attempt });
+}
+
+/**
+ * Ask the model for a new obstacle that fits one kata.
+ * @param kataId The ID of the kata.
+ * @param avoid The titles of the obstacles that this kata already had.
+ * @returns The new obstacle.
+ * @throws {ApiError} When the server refuses the request, or the answer is not JSON.
+ * @example
+ * const { obstacle } = await drawObstacle(kata.id, []);
+ */
+export function drawObstacle(kataId: string, avoid: string[]): Promise<{ obstacle: Obstacle }> {
+  return json("POST", "/api/obstacle", { body: { kataId, avoid } });
 }
 
 // ---- Settings, and the services that they select --------------------------------
