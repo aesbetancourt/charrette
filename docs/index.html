@@ -813,6 +813,30 @@
         color: var(--ink-soft);
       }
 
+      /* The optional step after the five steps of a kata */
+      .obstacle-wheel {
+        display: grid;
+        grid-template-columns: 2.4rem minmax(0, 1fr);
+        column-gap: 1.2rem;
+        margin-top: 2rem;
+        padding-top: 1.4rem;
+        border-top: 1px solid var(--rule);
+      }
+      .obstacle-wheel svg {
+        width: 2.4rem;
+        height: 2.4rem;
+        color: var(--crit);
+      }
+      .obstacle-wheel h3 {
+        font-size: 1.25rem;
+      }
+      .obstacle-wheel p {
+        max-width: 46rem;
+        margin-top: 0.4rem;
+        font-size: 1.02rem;
+        color: var(--ink-soft);
+      }
+
       /* Two columns: text and a plate */
       .split {
         display: grid;
@@ -1017,6 +1041,11 @@
         }
         .steps h3 {
           margin-top: 0;
+        }
+        /* The last step already has a line below it. */
+        .obstacle-wheel {
+          margin-top: 0;
+          border-top: 0;
         }
       }
       @media (max-width: 44rem) {
@@ -1433,6 +1462,26 @@
               <p>Say what your design gives up, and where it fails first.</p>
             </li>
           </ol>
+          <div class="obstacle-wheel">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="16" cy="16" r="12" />
+                <line x1="5.2" y1="16" x2="26.8" y2="16" />
+                <line x1="10.6" y1="6.65" x2="21.4" y2="25.35" />
+                <line x1="21.4" y1="6.65" x2="10.6" y2="25.35" />
+                <circle cx="16" cy="16" r="3" fill="currentColor" />
+              </g>
+            </svg>
+            <div>
+              <h3>Then spin the wheel of obstacles</h3>
+              <p>
+                This step is optional. After your first design, the AI writes one new event from the
+                text of your kata. If the kata has a team of four developers, two of them can leave
+                next month. Change your design or explain why it holds. The critic grades your
+                response.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section id="crit">
@@ -1440,7 +1489,10 @@
             <div>
               <h2>A crit that shows its evidence</h2>
               <ul class="points">
-                <li>Seven dimensions, each scored from 1 to 5.</li>
+                <li>
+                  Seven dimensions, each scored from 1 to 5, and an eighth when you spin the wheel
+                  of obstacles.
+                </li>
                 <li>A quote from your own diagram or text for each score.</li>
                 <li>One concrete change to make next time, for each dimension.</li>
                 <li>The top risk in your design.</li>
