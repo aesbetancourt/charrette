@@ -333,6 +333,36 @@ export const interviewKatas: Kata[] = [
     ],
     note: "This is an interview prompt. In the interview, you sketch the design as you talk. State your token and price assumptions aloud.",
   },
+  {
+    id: "prospecting-agent",
+    title: "Prospecting Agent",
+    difficulty: "medium",
+    interview: true,
+    context:
+      "A sales prospecting platform lets users define their ideal customer with fixed filters: industry, headcount range, seniority, tools used, and country. The filters work, but users must think in database fields, not in the words they use for their customers. The company wants an AI agent that turns a plain request into a list of matching people.",
+    details: [
+      "A typical request: “I want VP Sales or Heads of Sales at fast-growing B2B SaaS companies in Europe, selling to mid-market, already using Salesforce and Outreach, and hiring SDRs right now.”",
+      "The platform already has several data sources: company data, people data, tech stack, and hiring signals.",
+    ],
+    users:
+      "5,000 customer accounts and 20,000 searches each day. The data covers 30 million companies and 400 million people. A user changes a search three or four times before saving it.",
+    requirements: [
+      "The user sees how the agent understood the request, in less than 3 seconds, and the first results in less than 10 seconds.",
+      "The agent shows its interpretation as filters that the user can read and change. A change in the chat or in the filters updates the other.",
+      "The agent asks a question or states its assumption when a term is vague, such as 'fast-growing' or 'mid-market'.",
+      "Each result shows why it matches, and which data source and date each fact comes from.",
+      "A saved search runs again each week, and the user sees only the new matches.",
+      "Tell us how you know that the agent understood the request correctly, before launch and after launch.",
+      "Tell us what one search costs in model calls.",
+    ],
+    constraints: [
+      "The data sources update at different rates. Hiring signals change each day, and company data each month.",
+      "Tech stack data is incomplete, and each fact has a confidence score.",
+      "The same company can have a different name or domain in each source.",
+      "The existing filter search must continue to work. Saved searches from it must not change.",
+    ],
+    note: "This is an interview prompt. In the interview, you sketch the design as you talk. Separate the work of the model from the work of the search index, and state your token and price assumptions aloud.",
+  },
 ];
 
 /** The worked examples of the interview katas. */
