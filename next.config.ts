@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Let a phone on the home network use the dev server. Without this, `next dev` blocks the
   // dev socket from a LAN address, and the page does not hydrate, so no button works.
   allowedDevOrigins: ["192.168.*.*"],
+  // Hide the floating Next.js button in development. Next.js still shows errors.
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
