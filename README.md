@@ -38,7 +38,7 @@ There is no single correct answer to a kata. The reviewer grades the quality of 
 
 ### Practice
 
-- **Katas and interview questions.** Five original katas from starter to hard, and 18 interview questions. They include the classic system design questions (link shortener, chat, news feed, video streaming, notifications, payments), AI systems (agent triggers, a voice support agent, insights from sales calls), and open interview prompts.
+- **Katas and interview questions.** Five original katas from starter to hard, and 19 interview questions. They include the classic system design questions (link shortener, chat, news feed, video streaming, notifications, payments), AI systems (agent triggers, a voice support agent, insights from sales calls, a prospecting agent), and open interview prompts.
 - **Practice under time.** A clock in the kata panel copies the time box of an interview: 20, 30, 45, or 60 minutes. It shows the phase that an interviewer expects now: clarify by minute 5, a first design from end to end by minute 15, then deep dives, then the wrap-up. A soft tone marks the end of each phase.
 - **A drawing canvas.** An embedded [Excalidraw](https://excalidraw.com) canvas, the same kind of tool used in real interviews.
 - **Building blocks.** A palette above the canvas with 48 standard components in seven groups, three kinds of connection, five boundaries, and five small patterns. Stored data is a cylinder and a message channel is a pipe, as in the usual notation. Drag a piece to the canvas. A Learn page says what each piece costs you.
