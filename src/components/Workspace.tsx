@@ -694,7 +694,7 @@ export default function Workspace({ kata, hasExample }: { kata: Kata; hasExample
           )}
           {view === "notes" && (
             <div className="absolute inset-0 z-20 bg-card">
-              <NotesEditor key={round} kataId={kata.id} onTextChange={setNotes} />
+              <NotesEditor key={round} kataId={kata.id} onTextChange={setNotes} hasTemplates />
             </div>
           )}
         </div>

@@ -147,6 +147,7 @@ export default function BoardEditor({ board }: { board: Board }) {
             <div className="absolute inset-0 z-20 bg-card">
               <NotesEditor
                 label="Notes for this board"
+                hasTemplates
                 initialHtml={notes}
                 onHtmlChange={(html) => {
                   setNotes(html);

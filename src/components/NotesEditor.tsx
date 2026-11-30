@@ -15,8 +15,12 @@ import {
   TextQuote,
   Undo2,
 } from "lucide-react";
+import { useRef } from "react";
+import NoteTemplateMenu from "@/components/NoteTemplateMenu";
 import { cn } from "@/lib/utils";
+import { insertNoteTemplate } from "@/lib/browser/insert-note-template";
 import { loadNotesHtml, saveNotesHtml } from "@/lib/browser/kata-notes";
+import type { NoteTemplate } from "@/lib/content/note-templates";
 import { notesText, toNotesHtml } from "@/lib/notes-html";
 
 type Props = {
@@ -31,6 +35,8 @@ type Props = {
   placeholder?: string;
   // Less space around the text, for a narrow column.
   compact?: boolean;
+  // Show the Templates menu. The templates are for a design, not for notes on a lesson.
+  hasTemplates?: boolean;
 };
 
 function Tool({
@@ -85,9 +91,12 @@ export default function NotesEditor({
   onTextChange,
   label = "Notes for this kata",
   compact = false,
+  hasTemplates = false,
   placeholder = "Think here before you draw. What does the system do? What is hard? What are your questions and assumptions?",
 }: Props) {
   const space = compact ? "px-4 py-3" : "px-8 py-6";
+  // Before the first focus, the cursor is at the start of the notes, where nobody put it.
+  const wasFocused = useRef(false);
   const editor = useEditor({
     extensions: [StarterKit, Highlight],
     content: startHtml(kataId, initialHtml),
@@ -98,6 +107,9 @@ export default function NotesEditor({
         class: `notes-editor mx-auto min-h-full max-w-3xl outline-none ${space}`,
         "aria-label": label,
       },
+    },
+    onFocus: () => {
+      wasFocused.current = true;
     },
     onUpdate: ({ editor }) => {
       const html = editor.isEmpty ? "" : editor.getHTML();
@@ -143,6 +155,15 @@ export default function NotesEditor({
     empty: editor.isEmpty,
   };
   const run = () => editor.chain().focus();
+  const addTemplate = (template: NoteTemplate) => {
+    const atEnd = !wasFocused.current;
+    run()
+      .command(({ tr }) => {
+        insertNoteTemplate(tr, template, atEnd);
+        return true;
+      })
+      .run();
+  };
 
   return (
     <div className="flex h-full flex-col">
@@ -204,6 +225,12 @@ export default function NotesEditor({
         <Tool label="Redo" disabled={!state.canRedo} onClick={() => run().redo().run()}>
           <Redo2 />
         </Tool>
+        {hasTemplates && (
+          <>
+            <span className="mx-1 h-5 w-0.5 bg-border" />
+            <NoteTemplateMenu onSelect={addTemplate} getFinalFocus={() => editor.view.dom} />
+          </>
+        )}
       </div>
       {/* A click in the margin also starts the editor. The keyboard reaches the editor with Tab. */}
       {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
