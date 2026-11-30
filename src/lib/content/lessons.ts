@@ -485,6 +485,30 @@ export const lessonSections: LessonSection[] = [
         "Speech in, speech out: the pipeline, turn-taking, the latency budget, and handoff.",
         ["ai-agents", "llm-cost-latency", "llm-evals"],
       ),
+      article(
+        "ai-system-design",
+        "Design an AI feature",
+        "From a vague request to a design: the user flow, the model and code, vague words, and proof.",
+        ["llm-systems", "ai-capacity", "interview-format"],
+      ),
+      article(
+        "ai-capacity",
+        "Limits, queues, and budgets of AI systems",
+        "Slow providers, rate limits, paid calls, and long jobs: four problems with different answers.",
+        ["ai-system-design", "rate-limiter", "resilience"],
+      ),
+      article(
+        "ai-roles",
+        "AI, product, and forward deployed engineers",
+        "Three new titles: what each one owns, how to select one, and how to tell your story.",
+        ["forward-deployed-engineer", "product-thinking", "behavioral-interviews"],
+      ),
+      article(
+        "forward-deployed-engineer",
+        "The forward deployed engineer",
+        "Work with one customer from a vague wish to daily use, and bring the lessons back.",
+        ["ai-roles", "ai-system-design", "security"],
+      ),
     ],
   },
   {

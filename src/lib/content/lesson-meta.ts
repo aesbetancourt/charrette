@@ -883,4 +883,39 @@ export const lessonMeta: Record<string, LessonMeta> = {
       "Test a voice agent with simulated callers, and compute its cost for each minute.",
     ],
   },
+  "ai-system-design": {
+    level: "intermediate",
+    objectives: [
+      "Tell the user flow of an AI feature, with one failure, before you draw the system.",
+      "Draw the line between the model and the code, and turn plain words into checked filters.",
+      "Find the vague, missing, and impossible parts of a request, and select a response for each.",
+      "Prove that the results are relevant, before and after the launch.",
+    ],
+  },
+  "ai-capacity": {
+    level: "advanced",
+    objectives: [
+      "Tell if a provider problem is slow, limited, expensive, or unreliable, and answer that one.",
+      "Calculate the capacity of a token limit, and explain why backoff and queues do not add to it.",
+      "Put a budget in code around the paid calls of an agent.",
+      "Design a long job that continues after a restart, with dead letters for what cannot succeed.",
+    ],
+  },
+  "ai-roles": {
+    level: "basic",
+    objectives: [
+      "Compare the AI engineer, the product engineer, and the forward deployed engineer.",
+      "Read a job text and find the real role behind the title.",
+      "Tell one project from the side of each role.",
+    ],
+  },
+  "forward-deployed-engineer": {
+    level: "intermediate",
+    objectives: [
+      "Explain what a forward deployed engineer owns, and what belongs to other roles.",
+      "Lead an engagement: discover, scope, prove, pass the security review, deploy, and hand over.",
+      "Decide if a customer request becomes product, stays with the customer, or gets a no.",
+      "Answer a vague business case with a clear order of questions.",
+    ],
+  },
 };

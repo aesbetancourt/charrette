@@ -3684,6 +3684,60 @@ export const glossary: GlossaryTerm[] = [
     learn: "llm-evals",
   },
   {
+    id: "forward-deployed-engineer",
+    term: "Forward deployed engineer",
+    category: "AI systems",
+    definition:
+      "A software engineer who works inside one customer's problem until a system solves it in daily use, and brings the lessons back to the product.",
+    example:
+      "An engineer sits with the claims team of an insurer, builds a document check with their data, and hands it over after six weeks.",
+    match: ["forward deployed engineer", "forward-deployed engineer", "fde"],
+    learn: "forward-deployed-engineer",
+  },
+  {
+    id: "ai-engineer",
+    term: "AI engineer",
+    category: "AI systems",
+    definition:
+      "An engineer who makes the AI part of a product work in production, and proves its quality with evals.",
+    example:
+      "The AI engineer adds 200 real requests to the test set before the team changes the prompt.",
+    match: ["ai engineer"],
+    learn: "ai-roles",
+  },
+  {
+    id: "product-engineer",
+    term: "Product engineer",
+    category: "AI systems",
+    definition:
+      "An engineer who owns a user problem from the idea to the result, and not only the code.",
+    example:
+      "The product engineer watches five users, removes two screens, and measures the time saved.",
+    match: ["product engineer"],
+    learn: "ai-roles",
+  },
+  {
+    id: "run-budget",
+    term: "Run budget",
+    category: "AI systems",
+    definition:
+      "A limit in code on the calls, the money, and the time that one run of an agent can use.",
+    example: "After 20 paid calls, the run stops, returns what it has, and says what is missing.",
+    match: ["run budget"],
+    learn: "ai-capacity",
+  },
+  {
+    id: "unsupported-term",
+    term: "Unsupported term",
+    category: "AI systems",
+    definition:
+      "A part of a request that the system has no data for. The model must report it and not force it into a filter.",
+    example:
+      "The user asks for a 'quiet' apartment. The site has no noise data, says so, and offers 'not on a main road'.",
+    match: ["unsupported term"],
+    learn: "ai-system-design",
+  },
+  {
     id: "golden-set",
     term: "Golden set",
     category: "AI systems",

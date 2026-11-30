@@ -95,6 +95,57 @@
           "lesson": "voice-agents#cost-per-minute"
         }
       ]
+    },
+    {
+      "type": "rules",
+      "title": "Design an AI feature",
+      "items": [
+        {
+          "text": "The model interprets, the code searches, and the user confirms.",
+          "lesson": "ai-system-design#draw-the-line-between-model-and-code"
+        },
+        {
+          "text": "Tell the user flow, with one failure, before you draw a box.",
+          "lesson": "ai-system-design#start-with-the-user-flow"
+        },
+        {
+          "text": "Name each vague word. Use a visible default, or ask when a wrong guess costs a lot.",
+          "lesson": "ai-system-design#vague-missing-and-impossible"
+        },
+        {
+          "text": "Slow, limited, expensive, or unreliable: name the problem before the solution.",
+          "lesson": "ai-capacity#four-different-problems"
+        },
+        {
+          "text": "Backoff and queues add no capacity. Control the rate before the call, and reduce the demand.",
+          "lesson": "ai-capacity#rate-limits-are-a-capacity-problem"
+        },
+        {
+          "text": "Permissions say what an agent can call. A budget in code says how much.",
+          "lesson": "ai-capacity#budgets-for-each-run"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "title": "The roles",
+      "items": [
+        {
+          "when": "The quality of the AI part, proved with evals",
+          "use": "AI engineer",
+          "lesson": "ai-roles#the-three-side-by-side"
+        },
+        {
+          "when": "A user problem, proved with a product metric",
+          "use": "Product engineer",
+          "lesson": "ai-roles#the-three-side-by-side"
+        },
+        {
+          "when": "One customer's problem, proved by daily use",
+          "use": "Forward deployed engineer",
+          "lesson": "forward-deployed-engineer#what-an-fde-owns"
+        }
+      ]
     }
   ]
 }
