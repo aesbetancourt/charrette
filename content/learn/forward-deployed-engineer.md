@@ -218,6 +218,43 @@ The steps of the Residency are a useful model for your own practice: use case, s
 - Let it act alone on the safe types, and ask for approval on the others.
 - Agree on the score and the period that allow the next step.
 
+**"Your AI system for a large customer is ready, but its security review takes two more months. What do you do differently next time?"**
+
+- Start the review in the first week, because it is often the longest part.
+- Bring a data flow before they ask: which data goes where, in which region, and for how long.
+- Ask for the smallest permissions, with a reason for each, and say what needs approval from a person.
+- Show the log of each action and how to turn the system off.
+- Treat the security team as a user with a need, not as a wall.
+
+**"Before you build, you and the customer write down a result that stops the project. Why, and how do you choose that result?"**
+
+- It says when both sides agree to stop or change, and it builds trust.
+- Choose a number on the customer's own data, such as less than 90% of missing documents found on 200 old claims.
+- Agree on it with the person who pays, on the same page as the target and the scope.
+- It depends on a test set with labels from the customer's experts, so start with real data in the first week.
+
+**"You leave a customer in six weeks. How do you make sure that their team can run the system without you?"**
+
+- Name the owner on the customer's side on day one, not in the last week.
+- Leave a runbook, the test set, and the alerts.
+- Run a session where their team fixes a failure while you watch.
+- Support for ever is not your job, and a system with no owner can go unused after you leave.
+
+**"Your company has 300 small customers with similar needs. The CEO wants a team of forward deployed engineers. What do you recommend?"**
+
+- Recommend a better setup flow, because it costs less for small and similar customers.
+- Forward deployed engineers are expensive. They fit large customers with hard problems that a standard product cannot solve.
+- If the work is the same each time, make it a product feature.
+- If the goal is to close deals, the company wants a sales engineer.
+- Change the recommendation for a large customer with a hard problem, if the lessons can return to the product.
+
+**"In week four of a six-week project, the customer asks for a new set of reports. What do you say?"**
+
+- Say yes only with an exchange: "Yes, if we move another part to phase two. Which one is more important?"
+- Use the one-page scope that you agreed on with the person who pays, and its list of what is out of scope.
+- A yes to each wish makes the scope grow, and the first result never arrives.
+- Too much no loses the customer, so let the customer choose between the two parts.
+
 ## Go deeper
 
 - **The Forward Deployed Engineer**, Paden Gayle, O'Reilly. It adds a full treatment of the role: discovery and scoping, agents, governed data, security reviews, and delivery.

@@ -180,6 +180,44 @@ Start with: "Is the problem slow, limited, expensive, or unreliable?" Then answe
 - The client reads the state with the job ID.
 - Messages that fail again and again go to a dead letter queue.
 
+**"Your AI search can do 67 searches a minute. A burst brings 100 a minute for five minutes. Users expect an answer in 3 seconds. A teammate adds a queue. What happens?"**
+
+- The burst leaves (100 − 67) × 5 = about 165 searches, so the last user waits about 2.5 minutes.
+- A queue makes a burst flat, but it adds no capacity.
+- Use fewer tokens for each search to raise the rate, and keep a margin.
+- Above the limit, open the normal search at once, so users get a simpler search and not a long wait.
+- Keep the queue for work that can wait, such as weekly jobs, and give users priority.
+
+**"A user waits for a model call of 10 seconds. A teammate wants a background job, because the call is slow and external. What do you choose?"**
+
+- Slow or external does not mean asynchronous. The question is who waits, and for how long.
+- The user needs the answer now, so use one request with a streamed answer and partial results.
+- Use a job with an ID and a notification when the work takes minutes and the user needs the answer later.
+- Use a batch at night when nobody waits, because the price is lower.
+- The limit: the times are rules of thumb, so set your own.
+
+**"A teammate wants a WebSocket for each AI feature that shows progress in the browser. When do you agree, and what do you use in the other cases?"**
+
+- Agree only when the client also sends often, such as in a voice call.
+- Start with server-sent events for progress: one direction, over normal HTTP.
+- Use polling for jobs of minutes, because it is simple and survives a lost connection.
+- An open connection can be lost, so save the job state, and let the browser ask again with the job ID.
+
+**"How do you notice that your AI feature is close to its provider limit before users complain?"**
+
+- Track the use of the limit in percent for each model, and alert above 80%.
+- Separate the wait before the call from the time of the call, at p50 and p95.
+- Watch the age of the oldest message, because a queue that only grows is a failure with a delay.
+- Track use for each customer, because one large customer can use the capacity of all the others.
+- An alert adds no capacity, so prepare the plan for too much traffic first.
+
+**"An AI agent reaches its cost limit in the middle of a research task. What does the user get?"**
+
+- The run stops and returns what it has, and it says what is missing.
+- Code checks calls, money, and time before each call. The model cannot change these limits.
+- Record the runs that stop and the limit that stopped them.
+- The cost is a partial answer. A fixed plan of steps has a known cost before the run.
+
 ## Go deeper
 
 - **Release It!**, Michael Nygard, the parts on stability patterns. It adds timeouts, circuit breakers, and bulkheads.

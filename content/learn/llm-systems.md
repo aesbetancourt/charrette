@@ -309,6 +309,45 @@ Use numbers, and say that they are assumptions. "Assume 2,000 input tokens and 3
 - Repair invalid output once, then send the item to a person with a clear status.
 - Count fallbacks and alert on their rate.
 
+**"Your support agent answers from 200 pages of policy. They all fit in the context window. Do you send all of them with each question?"**
+
+- No. Send only the text that the task needs, found with retrieval.
+- Models use the start and the end of a long context better than the middle, so the model can miss the key line.
+- More text makes each call slower and more costly.
+- The limit of retrieval: if the right chunk is not in the context, the model cannot use it. Measure retrieval on its own.
+
+**"Your RAG system answers questions about policies well, but it misses questions that contain an exact product code. What do you change?"**
+
+- Test retrieval alone with those questions, to see if the right chunk is in the top results.
+- Embeddings find similar meaning, so they can miss exact names and codes.
+- Add keyword search, such as BM25, next to the vector search. This is hybrid search.
+- A reranker can score the chunks against the question, but it adds a second model.
+- A better prompt does not help when the right chunk is absent.
+
+**"The support agent tells a customer 'your parcel arrives on Friday', with full confidence. The date is false. How do you prevent this?"**
+
+- The model writes text that fits the pattern, so without the facts it can still give a confident answer.
+- Call the order service and put the real status in the context. Do not use RAG for live records.
+- Let the model say that it does not know.
+- A check in code blocks a promised date in the reply, or a template writes the date from the order service.
+- The limit: a prompt rule is no guarantee, and the confidence of the model is not evidence.
+
+**"A small model reads clean invoices well but fails on bad scans. Do you move all invoices to the large model?"**
+
+- No. A large model is more accurate, but slower and more costly, and clean invoices do not need it.
+- Use a cascade: try the small model first, and send an invoice to the large model when validation fails.
+- Use checks in code to find a failure, such as the sum of the lines against the total.
+- If clean invoices and bad scans are separate tasks, a route in the configuration is simpler.
+- Each route needs its own eval results, because a model that nobody tested is a guess.
+
+**"You own an interface that hides all model providers. One provider has a feature that the others lack, and you need it. What do you do?"**
+
+- Expose it as an optional capability on the port.
+- Do not reduce the port to the features that every provider has.
+- Do not expose every option of one provider, because the port must stay narrow and in your own terms.
+- Your use cases still depend on your interface, not on the SDK of the provider.
+- The limit: the feature exists at one provider only, so a change of provider can remove it.
+
 ## Go deeper
 
 - **AI Engineering**, Chip Huyen, the parts on foundation models, prompt engineering, and RAG. It adds how sampling works, and how to choose a model.

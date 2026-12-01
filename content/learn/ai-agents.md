@@ -295,6 +295,52 @@ Name the handoff triggers, and the metric that tells you the agent works: task s
 - Each agent adds cost, latency, and lost context. Errors compound along the chain.
 - Start with one agent. Split only when an eval shows a need.
 
+**"Your agent is one prompt with all the tools, and the model decides everything. What do you gain if code owns a state machine, and what does it cost?"**
+
+- The model works inside one state, with only the goal, the prompt, and the tools of that state.
+- A move to the next state needs a condition in code, such as a confirmed customer ID, that the model cannot claim.
+- You can test each guard with unit tests and each state with its own eval set.
+- The cost is less freedom: an open-ended task, where you cannot list the steps, needs more choice by the model.
+
+**"A support chat is now 80 turns long. What stays in the context, and what do you store elsewhere?"**
+
+- Summarize the old turns, or keep only their facts in structured fields.
+- The current state, the collected fields, and the tool results go in a database row that code owns.
+- If run state is only in the context, a restart loses it.
+- Facts across sessions go in a store that the agent reads with a tool.
+- Long-term memory is personal data, so it needs rules: what you store, for how long, and how the user deletes it.
+
+**"A customer reads 'I have classified your issue as medium urgency' in a reply. Why did this happen, and how do you fix the design?"**
+
+- The internal decision for code and the reply for the customer were not separate.
+- Ask for the decision and the reply in separate fields of the schema, or in separate calls.
+- Write the reply in the user's words. Use templates with numbers from code for legal or financial messages.
+- Block known internal labels with a check in code. It catches only known labels, so separate the outputs too.
+- Tool errors need the same rule: the details go to the logs, and the customer gets plain language.
+
+**"A manager approves each action of your agent within two seconds, without reading it. What is wrong, and what do you change?"**
+
+- A person who sees only "approve?" approves everything, so the approval protects nothing.
+- Show the facts in the request: amount, account, source document, and the reason of the agent.
+- Ask for approval only when an action is costly, hard to undo, or sends something outside the company.
+- Let the agent do low-risk or reversible actions alone, inside guards in code. Review a random sample of finished work.
+- The trade-off: more approvals are safer but slower, and more autonomy gives fewer handoffs and more risk.
+
+**"After a change, your support agent hands 2% of chats to a person, and before it was 20%. Your manager is happy. What do you check?"**
+
+- A low rate can mean that the agent keeps cases that it must hand off.
+- Check the triggers: a guard fails, the user asks for a person, the step limit is reached, or a sensitive topic appears.
+- Read traces of runs with no handoff, and look at the task success rate next to the escalation rate.
+- The trade-off: a high rate means that the agent does not help, and more autonomy gives more risk.
+
+**"Your agent often calls the wrong tool when two tools look similar. How do you fix it, and how do you know that the fix works?"**
+
+- Write each description like documentation for a new colleague: when to use the tool, when not to, and an example input.
+- Give each tool one clear job, with a typed input and enums.
+- Offer only the tools of the current state, so the wrong one is often not available.
+- Test each description with evals, because a small change can change which tool the model chooses.
+- The limit: a description only guides the choice, so guards in code still check each call.
+
 ## Go deeper
 
 - **Building effective agents**, Anthropic, the whole article. It adds the workflow patterns and the advice to start simple.

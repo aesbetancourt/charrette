@@ -230,7 +230,7 @@ Example: a rep asks an assistant about an account. The target is the first word 
 | Model: time to first token       | 500      | 1,200    |
 | Total to the first word          | 900      | 2,200    |
 
-The sum of the p95 values is a safe upper limit. The real p95 of the total is usually lower, because the slow cases of each step seldom occur together. Measure the end-to-end p95 with [distributed tracing](/learn/observability#logs-correlation-ids-and-traces).
+The sum of the p95 values is a cautious estimate, not a strict limit. The real p95 of the total is usually lower, because the slow cases of each step seldom occur together. Measure the end-to-end p95 with [distributed tracing](/learn/observability#logs-correlation-ids-and-traces).
 
 ### p50 and p95
 
@@ -357,6 +357,42 @@ A strong closing sentence has three parts: the cost, the value, and the main lev
 - Set the target on the p95, and give a p50 too.
 - Split the target into a budget for each step.
 - Set a timeout and a fallback on each model call.
+
+**"You turn on prompt caching, and the bill falls by only a few dollars each day. Why, and when does caching save a lot?"**
+
+- Only the repeated prefix is cheaper. If each call brings a new long transcript, most of the input is new.
+- Put stable content first, such as instructions, tools, and documents, and put new content last.
+- A cache lives for a short time and needs a minimum prefix, so calls far apart or short prefixes gain nothing.
+- It saves a lot with a large shared prefix, such as a 20,000-token manual or a long conversation.
+- The cost: some providers charge extra to write the cache.
+
+**"You need a summary, the action items, and the sentiment of one transcript. Do you make three calls in parallel or one call?"**
+
+- Parallel calls take the time of the slowest call, for example 3 seconds and not 6.
+- Parallel calls send the transcript three times, so they cost more input and use more of the rate limit.
+- One combined call sends the transcript once, but one prompt then does three jobs.
+- Choose with a test set. Prefer the combined call for cost when its quality stays good.
+
+**"A manager spends one minute on each of 1,000 AI briefs each day, at $60 an hour. The model costs $28.50 each day. Do you keep this review?"**
+
+- Not for all briefs. The review costs $1,000 each day, about 35 times the model cost.
+- Review everything that goes to a customer or to marketing, because an error there is expensive.
+- Review a sample of the rest, for example 5%, for about $50 each day.
+- The cost of the sample is that some errors pass without a check.
+
+**"You add up the p95 time of each step in a request, and the sum is 2.2 seconds. How do you use this number, and what do you still measure?"**
+
+- Use the sum as a cautious number to compare a design with its target.
+- The real p95 of the total is usually lower, because the slow cases of each step seldom occur together.
+- Measure the p95 end to end with distributed tracing, and include the network, search, tools, and model.
+- The limit: model calls have long tails from provider load, long outputs, and retries, so an average hides the slow requests.
+
+**"You change to a model that reasons before it answers. The visible answer keeps the same length. What happens to cost and latency, and when do you accept it?"**
+
+- Both increase. The provider bills hidden reasoning tokens as output tokens, which cost more than input tokens.
+- The model writes output tokens one at a time, so the hidden ones add to the total time.
+- Count the hidden tokens in the estimate, because the user never sees them.
+- Accept it only where a test set shows that a cheaper model is not good enough, and route the other items.
 
 ## Go deeper
 

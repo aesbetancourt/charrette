@@ -1,3 +1,5 @@
+import { readdir } from "node:fs/promises";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseQuestions, readQuestions } from "@/lib/content/questions";
 import { lessonSections } from "@/lib/content/lessons";
@@ -49,7 +51,7 @@ describe("parseQuestions", () => {
 describe("readQuestions", () => {
   it("finds the questions of the lessons, with unique IDs and a known section", async () => {
     const questions = await readQuestions();
-    // The lessons have about 380 questions. A big drop means the format changed.
+    // The lessons have about 540 questions. A big drop means the format changed.
     expect(questions.length).toBeGreaterThan(300);
     const ids = questions.map((question) => question.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -57,12 +59,12 @@ describe("readQuestions", () => {
     expect(questions.filter((question) => !sections.has(question.section))).toEqual([]);
   });
 
-  it("finds questions in nearly each lesson", async () => {
+  it("finds questions in each lesson that has a Markdown file", async () => {
     const questions = await readQuestions();
     const withQuestions = new Set(questions.map((question) => question.slug));
-    const pages = lessonSections.flatMap((section) => section.pages.map((page) => page.slug));
-    // Some pages have no question section: the reading list, and pages without Markdown.
-    const without = pages.filter((slug) => !withQuestions.has(slug));
-    expect(without.length).toBeLessThan(8);
+    const files = await readdir(path.join(process.cwd(), "content", "learn"));
+    const slugs = files.map((file) => path.basename(file, ".md"));
+    // The reading list is a list of books, so it has no questions.
+    expect(slugs.filter((slug) => !withQuestions.has(slug))).toEqual(["reading-list"]);
   });
 });

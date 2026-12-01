@@ -315,6 +315,46 @@ Expect "why this stack?". Answer with the requirements and the numbers, not with
 - The model input is the largest part, because each turn sends the history again. Prompt caching cuts it.
 - Compare with a person: $0.45 + 30% × $5 = $1.95 for each call, against $5.
 
+**"Callers say that your voice agent cuts them off. A teammate wants to end each turn only after a full second of silence. What do you do?"**
+
+- A longer silence cuts off fewer callers, but makes each answer slow, and one second alone can use the full latency budget.
+- Use a turn model that reads the words and the audio, and predicts if the sentence is complete.
+- End the turn after a short silence when the words are complete, and wait longer when they are not.
+- Starting the model on the partial transcript saves time, but discarded answers cost more model calls.
+- Measure the share of turns cut off, together with the p50 and p95 of the gap.
+
+**"In your voice agent, each step starts when the one before it ends, and callers wait four seconds. How do you change this, and which delay stays?"**
+
+- Stream every step: partial transcripts while the caller talks, model tokens, and audio in small chunks.
+- Start the speech on the first sentence, so the caller hears it while the model writes the second.
+- A faster model alone is not enough, because the model is only about a third of a typical budget.
+- Streaming does not shorten the end-of-turn decision, and a turn model in place of a fixed silence is often the largest saving.
+- The phone network adds delay that you cannot remove, so put servers near the telephony and model providers.
+
+**"A caller asks your voice agent to cancel an appointment. The phone number matches a customer. What must happen before the agent cancels it?"**
+
+- Caller ID can be faked, so the number alone does not prove identity.
+- Use the number to look up the customer when the call starts, so the lookup adds no wait later.
+- Ask for a second fact, such as a booking code, before the change.
+- Read the change back and cancel only after a clear yes.
+- The checks add turns to the call, so ask for them before a change and not for each request.
+
+**"Your text chat agent works well. The team wants to send the same answers to a phone line. What do you change in the answers?"**
+
+- The caller cannot scroll back, so give one or two sentences and ask one question at a time.
+- Write for the ear: "three thirty in the afternoon", and no IDs, field names, or Markdown.
+- Read back dates, times, and names, because speech to text makes errors on narrow phone audio.
+- Say at the start what the agent can do, and handle silence with a second try and a call-back.
+- The cost is more turns to give the same information, but long answers are hard to hear and easy to interrupt.
+
+**"Your voice agent understands people in the demo, but makes many errors on real phone calls. Why, and what do you change?"**
+
+- Phone audio is narrow, with 8,000 samples each second, so speech to text is less accurate than on clear app audio.
+- Test the speech-to-text part on your callers' phone audio, with their languages and accents, and choose one that does well.
+- With a cascade, you can change the speech-to-text provider and keep the other parts.
+- Offer WebRTC to callers who are already in your app, for better audio and lower delay.
+- WebRTC does not help people who dial a number, so the agent must also read back key facts.
+
 ## Go deeper
 
 - **AI Engineering**, Chip Huyen, the parts on agents and on inference optimization. It adds how the serving system sets time to first token and speed.

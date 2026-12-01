@@ -308,6 +308,45 @@ Name the biases of a judge and one counter-measure for each. This is a common fo
 - Add the case to the golden set with the correct outcome and a tag.
 - Fix it, and run the full set so the fix does not break other cases.
 
+**"On 100 test cases, the old prompt passes 80 and the new prompt passes 83. Do you ship the new prompt?"**
+
+- Not on this number alone. The 95% interval is about plus or minus 8 points, so the change can be noise.
+- A small difference needs more cases. A set of 50 to 100 cases finds only large problems.
+- Look at the results by tag. The new prompt must not fail a case that is an attack or that must escalate.
+- Compare the prompts in pairs, in both orders. This shows which is better, not if it is good enough.
+- Release to a small share of traffic first, and compare the online metrics.
+
+**"Two test runs of an agent create the correct refund, but with different tool calls. How do you grade them?"**
+
+- Grade the outcome first. Two different paths can both be correct.
+- Grade the path only where it matters, such as no refund call before the identity check passes.
+- Check the limits too: steps, time, and cost.
+- A test that demands one exact path fails good runs, and a test of the outcome alone misses unsafe paths.
+
+**"Your conversational agent succeeds in 80% of single test runs. Is it reliable enough, and how do you test that?"**
+
+- Run each scenario several times, because each conversation is different.
+- Report how often all of the runs succeed. With independent runs, five in a row succeed only about 33% of the time.
+- Use simulated users with a persona, a goal, hidden facts, and a success test.
+- Include hard personas: a confused user, a changed request, an injection attempt, and a user who asks for a person.
+- A simulated user is not a real user, so compare the conversations with real ones from time to time.
+
+**"Your email classifier is correct on 95% of emails, but the finance team still misses invoices. What do you measure?"**
+
+- Measure precision and recall for each class, because one total can look good and still hide missed invoices.
+- Recall on invoices matters most here, because a missed invoice is a late payment.
+- Keep precision next to it: the share of emails marked as invoices that are really invoices.
+- Compute these numbers with code against labeled emails. They need no model as a judge.
+- Put each missed invoice in the test set with a tag, so that the failure does not return.
+
+**"A dashboard shows a helpfulness score of 8 out of 10 for your agent, but customers complain. What do you do?"**
+
+- Read 50 to 100 real conversations, and note the first thing that went wrong in each one.
+- Group and count the failures, and fix the most common types first.
+- Replace the generic score with a pass or fail check for each failure type that matters.
+- A scale from 1 to 10 is not consistent, and a generic score does not tell you what to fix.
+- The cost is the time of a domain expert, who must own the labels.
+
 ## Go deeper
 
 - **AI Engineering**, Chip Huyen, the chapters on evaluation methods and on evaluating AI systems. It adds the metrics, the judge methods, and how to build an evaluation pipeline.

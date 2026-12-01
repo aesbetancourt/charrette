@@ -221,6 +221,43 @@ A plan for 45 minutes:
 - An agent can call paid sources many times. A fixed plan has a known cost.
 - Use an agent only for the part where the next step depends on the last result, with a budget.
 
+**"An AI search costs $0.003 for the model and $0.005 for paid data on each of 200 results. A teammate wants a cheaper model. What do you say?"**
+
+- The paid data costs $1.00 for each search, so a cheaper model saves almost nothing.
+- Use two stages: your own index finds the list, and the paid source adds facts to the best 20 only.
+- That cuts the paid data to $0.10 a search, and a cache for 60% of requests cuts it to $0.04.
+- The cost is that results below the best 20 have no paid facts, so the first sort matters.
+
+**"A model turns plain words into search filters. It proposes a filter that the user did not ask for. How do you catch it?"**
+
+- Make the model quote the words behind each filter, and check in code that the words are in the request.
+- Validate each field and value against the catalog, repair once on an error, then open the normal filters.
+- Show the filters, so the user can remove a wrong one with no second model call.
+- Count invented filters on real requests with expert answers.
+- The limit: a quote proves the source of a filter, not that the meaning is correct.
+
+**"Your AI search shows its interpretation as filters before the results. Product wants a chat that gives results at once. What do you recommend?"**
+
+- Recommend visible filters, because a chat with no explanation hides its mistakes.
+- The user finds a wrong filter in one second, and fixes it without a second model call.
+- Only the user knows what a term such as "not too expensive" means.
+- The cost: visible filters are slower to use than a direct answer, but the user can trust them.
+
+**"You build an AI search for apartments. Why not send the model all the listings and let it choose the best ones for the user?"**
+
+- The model can invent a listing. An index is fast and cheap, and it does not invent.
+- The order must be the same for the same input, so code sorts.
+- Permissions belong in code, never in a prompt.
+- With interpretation only, one search needs one model call, so you can test it and estimate its cost.
+- The limit: the model can still choose a wrong filter, so test that part.
+
+**"Your AI search sends requests to an external model provider. Some of the data is personal. How does that change your design?"**
+
+- Ask early where personal data is kept, because the answer can decide the cloud region, the provider, and the fields in a prompt.
+- Send the model only the request and the catalog. It does not need the results or the user's profile.
+- Legal duties depend on the use, so name the open question and the person who answers it.
+- Do not say that the law demands a design because you like that design.
+
 ## Go deeper
 
 - **AI Engineering**, Chip Huyen, the parts on prompt engineering, evaluation, and AI engineering architecture. It adds how a simple design grows one part at a time.

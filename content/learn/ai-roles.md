@@ -117,6 +117,36 @@ Find the role before you answer. If the role is product engineer, spend the firs
 - The evidence that showed the difference.
 - What you built instead, and the number that moved.
 
+**"You built agents that check supplier invoices. How does your story change between an AI engineer interview and a product engineer interview?"**
+
+- For an AI engineer role: how you found wrong answers, the test set, and what the score changed.
+- For a product engineer role: how you found the problem, what you left out, and the time that users saved.
+- Keep the project the same and change the center, because each role is accountable for a different result.
+- The limit: if you can tell only one version, you know which experience to look for next.
+
+**"A job has the title forward deployed engineer, but the text talks about demos and quota. How do you find out what the job is?"**
+
+- Demos and quota point to a sales engineer, whatever the title says.
+- Ask who decides what you build, who uses it, and what you show after six months.
+- A sales engineer often stops when the customer signs. A forward deployed engineer stays until the system is in real use.
+- Companies use the same title for different work, so the text is only a first signal.
+
+**"Why do you want to be a forward deployed engineer and not a product engineer?"**
+
+- A forward deployed engineer works with one customer at a time. A product engineer works for all users.
+- Say that you like unclear problems, new people, and short deadlines, with a project as proof.
+- Name the cost: travel, customer politics, and communication under pressure.
+- Name the main risk of the role: custom work that never becomes product.
+- Both roles build production software, so do not present the choice as a way to avoid code.
+
+**"In a product engineer interview, you hear: 'Our sales people lose time on meeting notes. We want AI for it.' How do you start, and why?"**
+
+- Start with the user flow, because an answer that skips it skips the question.
+- Ask what people do with the notes after the meeting.
+- Be ready to leave the notes out: the result can be only the next task.
+- Prove the choice with evidence from users and a product metric that moves.
+- The test set for correct facts then comes later, but an AI engineer interview puts it first.
+
 ## Go deeper
 
 - **AI Engineering**, Chip Huyen, the first chapter. It adds how AI engineering is different from machine learning engineering.

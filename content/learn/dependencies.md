@@ -118,16 +118,47 @@ The dependency rule says that imports point inward: adapters import the core, an
 
 The lint rule gives the fastest feedback. The architecture test needs no extra tool. Separate packages give the strongest guarantee but add the most structure. Many teams use a test or a lint rule, and add packages only for a large code base.
 
-## What interviewers ask
+## Interview questions
 
-| Question                                                      | A short answer                                                                                                       |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| "What is this `deps` object?"                                 | Dependency injection. The service receives its compiler, clock, and queue. `main.ts` is the composition root.        |
-| "What is missing in your dependency injection?"               | One dependency is a concrete class. Make it an interface, so a test or a new implementation can replace it.          |
-| "What are other names for hexagonal architecture?"            | Ports and adapters. Its close relatives are clean and onion architecture. See [Clean and onion](/learn/clean-onion). |
-| "What is the difference between a port and an adapter?"       | The port is the interface the core owns. The adapter is the implementation for one technology.                       |
-| "How do you stop an AI agent from breaking the architecture?" | An architecture test or a lint rule fails the build, and the rules are written down for the agent.                   |
-| "Is there a faster way than a test?"                          | A lint rule for import boundaries, which shows the error in the editor.                                              |
+**"A service receives one deps object as its parameter. What is it, and why is it there?"**
+
+- It is dependency injection: the service receives its compiler, its clock, and its queue from outside.
+- A test passes a fake compiler and a fixed clock, so it needs no real tool and no real time.
+- The parameter shows everything that the service needs. Nothing is hidden in a global variable.
+- The composition root, for example `main.ts`, creates the real parts and passes them in.
+
+**"You use dependency injection, but one dependency is a concrete class. What do you lose?"**
+
+- A test must use the real class, and nobody can replace it without a change to the service.
+- Define the interface that the service needs, with only the methods that it calls.
+- Let the class implement that interface, and keep the class name in the composition root.
+
+**"Do you use a dependency injection container, or plain code?"**
+
+- The pattern is dependency injection. The container is only a tool for it.
+- Plain code in one composition root is simple, explicit, and easy to debug.
+- A container removes wiring code in a large system, and adds hidden behavior and errors at runtime.
+- For a small or medium service, plain code is enough. Say what would change your choice.
+
+**"What is the difference between a stub, a fake, and a mock?"**
+
+- A stub returns fixed answers. A fake is a working but simplified implementation.
+- A mock expects some calls, and fails if they differ.
+- Prefer stubs and fakes, and check the result.
+- A test full of mocks breaks on a refactor, even when the behavior is correct.
+
+**"What is the difference between a port and an adapter?"**
+
+- The port is the interface that the core owns.
+- The adapter is the implementation for one technology.
+- Ports and adapters is another name for hexagonal architecture. See [Clean and onion](/learn/clean-onion) for its close relatives.
+
+**"How do you stop developers and AI agents from breaking the direction of the dependencies?"**
+
+- A rule that nobody checks is broken in months, so the build must check it.
+- A lint rule for import boundaries gives the fastest feedback, in the editor.
+- An architecture test needs no extra tool. Separate packages give the strongest guarantee and the most structure.
+- Write the rules down for the agent too.
 
 ## Further reading
 
