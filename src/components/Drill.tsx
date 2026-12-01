@@ -239,7 +239,7 @@ export default function Drill<T extends { id: string }>({
                 </Button>
                 {checking && (
                   <span className="text-xs text-muted-foreground">
-                    This can take up to a minute with Claude Code.
+                    This can take up to a minute.
                   </span>
                 )}
               </div>
