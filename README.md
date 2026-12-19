@@ -198,7 +198,7 @@ The reviewer has read-only access. In the two command-line modes, the app starts
 
 - **The architecture kata** is an idea of [Ted Neward](https://github.com/tedneward/ArchKatas). The app reads his public collection of katas and shows each kata with its author. The kata texts are not part of this repository.
 - **The method** is inspired by the book _Fundamentals of Software Architecture_ by Mark Richards and Neal Ford: architecture characteristics, architecture styles, and the rule that every decision is a trade-off.
-- **The engraving** on the website is by Alexis Lemaistre, 1889, from _L'École des Beaux-Arts dessinée et racontée par un élève_. It comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charrette,_%C3%89cole_nationale_sup%C3%A9rieure_des_beaux-arts,_by_Alexis_Lemaistre.png) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The copy in `docs/images` is converted to JPEG and made smaller, and it stays under CC BY-SA 4.0. The license of this repository does not apply to it.
+- **The engraving** on the website is by Alexis Lemaistre, 1889, from _L'École des Beaux-Arts dessinée et racontée par un élève_. It comes from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Charrette,_%C3%89cole_nationale_sup%C3%A9rieure_des_beaux-arts,_by_Alexis_Lemaistre.png) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The copy in `docs/images` is converted to JPEG and made smaller, and it stays under CC BY-SA 4.0. The book cover, `src/lib/epub/cover.jpg`, uses it and is under the same license. The license of this repository does not apply to them.
 
 ## Contributing
 
@@ -221,7 +221,7 @@ The license of this repository covers only the work of its author. Other work ke
 - **The packages** that the app installs keep their own licenses. All of them are permissive (MIT, ISC, Apache 2.0, BSD, and similar), so they allow this use. The repository does not include their code.
 - **The Architectural Katas** of Ted Neward are not in this repository. The app reads them from GitHub when you open the collection, and shows each one with its author.
 - **The ideas** in the lessons come from the books and articles that each lesson names. The lessons explain these ideas in their own words. Short quotes name their source.
-- **The engraving** stays under CC BY-SA 4.0, as the credits say.
+- **The engraving** and the book cover stay under CC BY-SA 4.0, as the credits say.
 - **The fonts** Literata and Geist are under the SIL Open Font License. The book export includes the Literata files, with their license in `src/lib/epub/fonts/OFL.txt`.
 
 Charrette is a personal project. It is not affiliated with the authors above or with any AI provider.

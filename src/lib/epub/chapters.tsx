@@ -24,6 +24,11 @@ import { bookHref } from "@/lib/epub/book";
 
 type Chapters = ReadonlySet<string>;
 
+const ENGRAVING_SOURCE =
+  "https://commons.wikimedia.org/wiki/File:Charrette,_%C3%89cole_nationale_sup%C3%A9rieure_des_beaux-arts,_by_Alexis_Lemaistre.png";
+const CC_BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/";
+const OPEN_FONT_LICENSE = "https://openfontlicense.org";
+
 const ratingColumns = [
   { key: "simplicity", label: "Simplicity" },
   { key: "scalability", label: "Scalability" },
@@ -342,6 +347,34 @@ export function glossaryMarkup(chapters: Chapters): string {
             ))}
         </section>
       ))}
+    </>,
+  );
+}
+
+/**
+ * Render the credits of the book: the cover engraving and the font, with their licenses.
+ * @returns The XHTML markup of the chapter body.
+ * @example
+ * creditsMarkup();
+ */
+export function creditsMarkup(): string {
+  return renderToStaticMarkup(
+    <>
+      <h1>Credits</h1>
+      <p>
+        The cover engraving is by Alexis Lemaistre, 1889, from{" "}
+        <em>L&apos;École des Beaux-Arts dessinée et racontée par un élève</em>. It comes from{" "}
+        <a href={ENGRAVING_SOURCE}>Wikimedia Commons</a>, under <a href={CC_BY_SA}>CC BY-SA 4.0</a>.
+        The cover is under the same license.
+      </p>
+      <p>
+        The text font is Literata, by the Literata Project Authors, under the{" "}
+        <a href={OPEN_FONT_LICENSE}>SIL Open Font License 1.1</a>.
+      </p>
+      <p>
+        The lessons explain ideas from the books and articles that each lesson names, in their own
+        words.
+      </p>
     </>,
   );
 }

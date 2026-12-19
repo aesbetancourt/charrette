@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  The source of the book cover, src/lib/epub/cover.jpg. The colors and the engraving are the
+  colors and the engraving of the website. To make the cover again after a change, run this in the
+  project folder:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+    --hide-scrollbars --allow-file-access-from-files --window-size=1600,2400 \
+    --screenshot=/tmp/cover.png "file://$PWD/src/lib/epub/cover.html"
+  sips -Z 2100 -s format jpeg -s formatOptions 70 /tmp/cover.png --out src/lib/epub/cover.jpg
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Literata";
+        font-weight: 400;
+        src: url("fonts/Literata-Regular.ttf");
+      }
+
+      @font-face {
+        font-family: "Literata";
+        font-weight: 700;
+        src: url("fonts/Literata-Bold.ttf");
+      }
+
+      @font-face {
+        font-family: "Literata";
+        font-style: italic;
+        font-weight: 400;
+        src: url("fonts/Literata-Italic.ttf");
+      }
+
+      html,
+      body {
+        width: 1600px;
+        height: 2400px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        padding: 150px 140px 130px;
+        background: #1b1812;
+        color: #ece3cf;
+        font-family: "Literata", Georgia, serif;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 40px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      h1 {
+        margin: 40px 0 0;
+        font-size: 250px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .rule {
+        width: 220px;
+        height: 10px;
+        margin: 70px 0 60px;
+        background: #9b2f1f;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 78px;
+        font-style: italic;
+        line-height: 1.2;
+      }
+
+      /* The engraving on paper, with the plate mark that a press leaves around a print. */
+      .plate {
+        flex: 1;
+        margin-top: 110px;
+        padding: 36px;
+        background: #f4eedf;
+        border-radius: 4px;
+      }
+
+      .plate div {
+        height: 100%;
+        box-sizing: border-box;
+        border: 3px solid rgba(27, 24, 18, 0.28);
+        background: #ece3cf url("../../../docs/images/lemaistre-charrette-1889.jpg") center 30% /
+          cover no-repeat;
+        background-blend-mode: multiply;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="kicker">Draw · Defend · Face the crit</p>
+    <h1>Charrette</h1>
+    <div class="rule"></div>
+    <p class="subtitle">Software architecture<br />and system design</p>
+    <div class="plate"><div></div></div>
+  </body>
+</html>

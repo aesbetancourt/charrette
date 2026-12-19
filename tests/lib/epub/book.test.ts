@@ -86,6 +86,7 @@ describe("buildEpub", () => {
     css: "body{}",
     diagramCss: "",
     fonts: [{ path: "fonts/Literata-Regular.ttf", data: new Uint8Array([1, 2, 3]) }],
+    cover: new Uint8Array([4, 5, 6]),
     modified: new Date("2026-12-19T10:20:30.456Z"),
     sections: [
       {
@@ -111,8 +112,20 @@ describe("buildEpub", () => {
     const opf = strFromU8(files["OEBPS/content.opf"]);
     expect(opf).toContain('<item id="caching" href="caching.xhtml"');
     expect(opf).toContain('href="images/caching-1.svg" media-type="image/svg+xml"');
-    expect(opf).toContain('<itemref idref="nav"/>\n<itemref idref="caching"/>');
+    expect(opf).toContain(
+      '<itemref idref="cover"/>\n<itemref idref="nav"/>\n<itemref idref="caching"/>',
+    );
     expect(opf).toContain('<meta property="dcterms:modified">2026-12-19T10:20:30Z</meta>');
+  });
+
+  it("adds the cover image and a cover page", () => {
+    expect(files["OEBPS/cover.jpg"]).toEqual(new Uint8Array([4, 5, 6]));
+    expect(strFromU8(files["OEBPS/content.opf"])).toContain(
+      '<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
+    );
+    expect(strFromU8(files["OEBPS/cover.xhtml"])).toContain(
+      '<img src="cover.jpg" alt="Charrette"/>',
+    );
   });
 
   it("adds the fonts, and asks Apple Books to use them", () => {
@@ -131,6 +144,8 @@ describe("buildEpub", () => {
       "META-INF/container.xml",
       "OEBPS/caching.xhtml",
       "OEBPS/content.opf",
+      "OEBPS/cover.jpg",
+      "OEBPS/cover.xhtml",
       "OEBPS/fonts/Literata-Regular.ttf",
       "OEBPS/images/caching-1.svg",
       "OEBPS/nav.xhtml",

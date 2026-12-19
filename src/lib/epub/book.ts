@@ -11,7 +11,7 @@ export type BookSection = { title: string; chapters: BookChapter[] };
 
 /**
  * The book: its title, its parts, the style sheet of the pages, the style sheet of the diagram
- * images, the font files, and the time it was made.
+ * images, the font files, the cover image, and the time it was made.
  */
 export type Book = {
   title: string;
@@ -19,6 +19,8 @@ export type Book = {
   css: string;
   diagramCss: string;
   fonts: BookFont[];
+  // A JPEG file, 2:3, at least 1400 pixels wide.
+  cover: Uint8Array;
   modified: Date;
 };
 
@@ -219,20 +221,30 @@ function packageDocument(book: Book, pages: BookPage[]): string {
 <dc:identifier id="book-id">${BOOK_ID}</dc:identifier>
 <dc:title>${escapeXml(book.title)}</dc:title>
 <dc:language>en</dc:language>
+<meta name="cover" content="cover-image"/>
 <meta property="dcterms:modified">${epubTime(book.modified)}</meta>
 </metadata>
 <manifest>
 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
 <item id="style" href="style.css" media-type="text/css"/>
+<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
 ${items}
 </manifest>
 <spine>
+<itemref idref="cover"/>
 <itemref idref="nav"/>
 ${spine}
 </spine>
 </package>
 `;
 }
+
+// The first page of the book. The reading app also shows cover.jpg in the library.
+const COVER_PAGE = xhtmlPage(
+  "Cover",
+  '<section epub:type="cover" class="cover"><img src="cover.jpg" alt="Charrette"/></section>',
+);
 
 // Apple Books uses its own font unless the book asks for its fonts.
 const APPLE_DISPLAY_OPTIONS = `<?xml version="1.0" encoding="UTF-8"?>
@@ -268,6 +280,8 @@ export function buildEpub(book: Book): Uint8Array {
     "OEBPS/nav.xhtml": strToU8(navDocument(book)),
     "META-INF/com.apple.ibooks.display-options.xml": strToU8(APPLE_DISPLAY_OPTIONS),
     "OEBPS/style.css": strToU8(book.css),
+    "OEBPS/cover.jpg": book.cover,
+    "OEBPS/cover.xhtml": strToU8(COVER_PAGE),
   };
   for (const font of book.fonts) files[`OEBPS/${font.path}`] = font.data;
   for (const page of pages) {

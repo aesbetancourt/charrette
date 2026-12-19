@@ -3,7 +3,7 @@ import path from "node:path";
 import { readArticle } from "@/lib/content/lesson-reader";
 import { lessonSections } from "@/lib/content/lessons";
 import { buildEpub, GLOSSARY_CHAPTER, type BookSection } from "@/lib/epub/book";
-import { glossaryMarkup, lessonMarkup } from "@/lib/epub/chapters";
+import { creditsMarkup, glossaryMarkup, lessonMarkup } from "@/lib/epub/chapters";
 
 // Write all the lessons and the glossary to Charrette.epub, to read on a phone or a tablet.
 // Run it with "pnpm export:epub". The app does not need to run.
@@ -29,12 +29,16 @@ const sections: BookSection[] = await Promise.all(
 );
 sections.push({
   title: "Reference",
-  chapters: [{ id: GLOSSARY_CHAPTER, title: "Glossary", markup: glossaryMarkup(chapters) }],
+  chapters: [
+    { id: GLOSSARY_CHAPTER, title: "Glossary", markup: glossaryMarkup(chapters) },
+    { id: "credits", title: "Credits", markup: creditsMarkup() },
+  ],
 });
 
 const styles = path.join(process.cwd(), "src/lib/epub");
 const css = await readFile(path.join(styles, "book.css"), "utf8");
 const diagramCss = await readFile(path.join(styles, "diagram.css"), "utf8");
+const cover = await readFile(path.join(styles, "cover.jpg"));
 const fontNames = ["Regular", "Bold", "Italic", "BoldItalic"];
 const fonts = await Promise.all(
   fontNames.map(async (name) => ({
@@ -44,6 +48,6 @@ const fonts = await Promise.all(
 );
 await writeFile(
   OUTPUT,
-  buildEpub({ title: "Charrette", sections, css, diagramCss, fonts, modified: new Date() }),
+  buildEpub({ title: "Charrette", sections, css, diagramCss, fonts, cover, modified: new Date() }),
 );
 console.log(`Wrote ${OUTPUT}`);
