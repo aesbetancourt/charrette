@@ -1,0 +1,261 @@
+/*
+ * The style of the Charrette book. The goal is easy reading on a phone or a tablet.
+ *
+ * - The font is Literata, the reading font of the app. It is made for long reading on a screen.
+ * - The text is aligned left, with no hyphens. Justified text makes uneven gaps on a narrow page.
+ * - One accent color, blue, means "remember this": the objectives and the key ideas.
+ * - Gray marks structure: table lines and code. Each color is transparent or mid-tone, so it
+ *   works in the light, sepia, and dark themes of the reading app.
+ * - The reading app sets the text color, the page color, and the font size.
+ */
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/Literata-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 700;
+  src: url("fonts/Literata-Bold.ttf");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 400;
+  src: url("fonts/Literata-Italic.ttf");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 700;
+  src: url("fonts/Literata-BoldItalic.ttf");
+}
+
+body {
+  font-family: "Literata", Georgia, serif;
+  line-height: 1.6;
+}
+
+p,
+li,
+dd,
+td {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.3;
+  page-break-after: avoid;
+}
+
+h1 {
+  margin: 0.2em 0 0.4em;
+  font-size: 1.7em;
+}
+
+h2 {
+  margin-top: 2em;
+  font-size: 1.35em;
+}
+
+h3 {
+  margin-top: 1.5em;
+  font-size: 1.1em;
+}
+
+h4 {
+  margin: 1em 0 0.3em;
+  font-size: 1em;
+}
+
+/* The start of a lesson: the section, the title, and the summary. */
+
+header {
+  margin-bottom: 1.5em;
+}
+
+header .section {
+  margin: 0;
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.summary {
+  margin-top: 0;
+  font-size: 1.1em;
+  opacity: 0.8;
+}
+
+/* "Remember this": the objectives and the key ideas. */
+
+.objectives,
+.key {
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  border-left: 4px solid #4a86c5;
+  border-radius: 4px;
+  background: rgba(74, 134, 197, 0.1);
+}
+
+.objectives p {
+  margin: 0 0 0.3em;
+}
+
+.objectives ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+/* Lists */
+
+ul,
+ol {
+  padding-left: 1.4em;
+}
+
+li {
+  margin-bottom: 0.3em;
+}
+
+.walkthrough > ol > li {
+  margin-bottom: 1.2em;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+th,
+td {
+  padding: 0.4em 0.5em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 2px solid rgba(128, 128, 128, 0.7);
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+/* Code */
+
+code {
+  font-family: Menlo, monospace;
+  font-size: 0.88em;
+}
+
+pre {
+  margin: 1em 0;
+  padding: 0.7em 0.8em;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.12);
+  font-size: 0.85em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  font-size: 1em;
+}
+
+/* Quotes and definition lists */
+
+blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid rgba(128, 128, 128, 0.5);
+  opacity: 0.85;
+}
+
+dt {
+  margin-top: 0.6em;
+  font-weight: 700;
+}
+
+dd {
+  margin: 0 0 0.4em 0;
+}
+
+/* The glossary */
+
+.term h3 {
+  margin-bottom: 0.3em;
+}
+
+.term p {
+  margin: 0.3em 0;
+}
+
+/* Diagrams. Each diagram is an SVG image with its own styles, in diagram.css. */
+
+figure {
+  margin: 1.5em 0;
+  page-break-inside: avoid;
+}
+
+figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+figcaption {
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  line-height: 1.8;
+}
+
+figcaption > span {
+  display: inline-block;
+  margin-right: 1em;
+  white-space: nowrap;
+}
+
+figcaption > span > span {
+  display: inline-block;
+  width: 1.3em;
+  height: 1em;
+  margin-right: 0.3em;
+  border: 1px solid #555;
+  border-radius: 2px;
+  color: #000;
+  text-align: center;
+  vertical-align: middle;
+}
+
+figcaption svg {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: middle;
+}
+
+figcaption > span > svg {
+  width: 1.6em;
+}

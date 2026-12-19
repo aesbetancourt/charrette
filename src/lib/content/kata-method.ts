@@ -322,6 +322,14 @@ export function getStyleLesson(name: string): StyleLesson | undefined {
   return styleLessons.find((lesson) => lesson.name === name);
 }
 
+/** The first paragraph of the styles lesson. The Learn page and the book use it. */
+export const stylesIntro =
+  "A style is the overall shape of the system. The first four styles are one deployment or a few. The last four accept more complexity to get scale or resilience. No style is the best one. Each is a different set of trade-offs.";
+
+/** The first paragraph of the characteristics lesson. The Learn page and the book use it. */
+export const characteristicsIntro =
+  'A characteristic is a quality of the system, not a feature. "Customers pay online" is a feature. "Payment works during the lunch peak" is a characteristic (elasticity). The characteristics you select decide the style. Other names for the same thing are non-functional requirements and quality attributes.';
+
 /** One architecture characteristic: its meaning, and the signal in a problem that calls for it. */
 export type Characteristic = { name: string; meaning: string; signal: string };
 

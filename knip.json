@@ -3,5 +3,6 @@
   "ignoreBinaries": ["opencode"],
   "ignoreIssues": {
     "src/components/ui/**": ["exports", "types"]
-  }
+  },
+  "ignoreFiles": ["src/lib/epub/*.css"]
 }

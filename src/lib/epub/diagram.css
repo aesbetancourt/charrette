@@ -1,0 +1,44 @@
+/*
+ * The styles inside each diagram image of the book. The classes are the Tailwind classes of the
+ * app diagram, with the colors of the light theme.
+ */
+
+svg {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.fill-foreground {
+  fill: #1b1812;
+}
+
+.fill-foreground\/70 {
+  fill: rgb(27 24 18 / 0.7);
+}
+
+.fill-foreground\/80 {
+  fill: rgb(27 24 18 / 0.8);
+}
+
+.stroke-foreground\/70 {
+  stroke: rgb(27 24 18 / 0.7);
+}
+
+.fill-primary {
+  fill: #9b2f1f;
+}
+
+.fill-primary\/5 {
+  fill: rgb(155 47 31 / 0.05);
+}
+
+.stroke-primary {
+  stroke: #9b2f1f;
+}
+
+.fill-card {
+  fill: #f7f2e6;
+}
+
+.stroke-card {
+  stroke: #f7f2e6;
+}

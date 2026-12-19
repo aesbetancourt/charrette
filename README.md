@@ -63,6 +63,7 @@ There is no single correct answer to a kata. The reviewer grades the quality of 
 - **Worked examples.** Ten finished katas that show each decision and the sentence in the problem that caused it, with a diagram, the rejected options, and a different valid answer.
 - **Cheatsheets.** One page for each section, with a filter.
 - **A glossary** of 352 terms in plain words, each with an example and a link to a lesson and to Wikipedia.
+- **A book for your phone or tablet.** Run `pnpm export:epub` to write all the lessons and the glossary to `Charrette.epub`. The app does not need to run. Open the file in Apple Books to read with no connection and to add highlights. The diagrams are images: double-tap one to zoom. A walkthrough shows its full diagram and all its steps.
 
 ### Study
 
@@ -170,12 +171,13 @@ content/        the lessons, cheatsheets, guide, and product cases, as Markdown 
 src/app/        the pages, and the API routes in src/app/api
 src/components/ the parts of the screen. ui/ has the base controls, and settings/ has the
                 cards of the Settings page
-src/lib/        the logic, in four folders, with small shared helpers at its root
+src/lib/        the logic, in five folders, with small shared helpers at its root
   content/      what the app teaches: katas, lessons, glossary, building blocks
   store/        your work, saved as files in data/
   ai/           the connection to the model, and the form of each answer
   browser/      code that needs the browser: saved drafts, drill progress, the clock,
                 the text of the page, and the voice of the read-aloud player
+  epub/         the EPUB book of the lessons. scripts/export-epub.mts writes it
 src/prompts/    every word that the app sends to a model. See src/prompts/README.md
 tests/          the unit tests, in the same folders as src/. Run them with pnpm test
 data/           your work on this computer. Git ignores it
@@ -220,6 +222,6 @@ The license of this repository covers only the work of its author. Other work ke
 - **The Architectural Katas** of Ted Neward are not in this repository. The app reads them from GitHub when you open the collection, and shows each one with its author.
 - **The ideas** in the lessons come from the books and articles that each lesson names. The lessons explain these ideas in their own words. Short quotes name their source.
 - **The engraving** stays under CC BY-SA 4.0, as the credits say.
-- **The fonts** Literata and Geist are under the SIL Open Font License.
+- **The fonts** Literata and Geist are under the SIL Open Font License. The book export includes the Literata files, with their license in `src/lib/epub/fonts/OFL.txt`.
 
 Charrette is a personal project. It is not affiliated with the authors above or with any AI provider.

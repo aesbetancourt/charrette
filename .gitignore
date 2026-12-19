@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local attempt history
 /data
+
+# The book that "pnpm export:epub" writes
+/Charrette.epub

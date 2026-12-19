@@ -59,6 +59,10 @@ export type Block = {
   pattern?: Pattern;
 };
 
+/** The first paragraph of the building blocks lesson. The Learn page and the book use it. */
+export const blocksIntro =
+  "Most designs use the same set of pieces. An architect knows what each piece does and, more important, what it costs. No piece is free: each one adds a part that can fail and a decision that you must defend.";
+
 /** The groups of the palette, in the order that the palette shows them. */
 export const blockGroups: BlockGroup[] = [
   {

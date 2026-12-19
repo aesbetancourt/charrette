@@ -26,8 +26,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { blockGroups, blocksIn } from "@/lib/content/blocks";
-import { characteristics, kataSteps, styleLessons } from "@/lib/content/kata-method";
+import { blockGroups, blocksIn, blocksIntro } from "@/lib/content/blocks";
+import {
+  characteristics,
+  characteristicsIntro,
+  kataSteps,
+  styleLessons,
+  stylesIntro,
+} from "@/lib/content/kata-method";
 import { lessonMeta, levelLabel } from "@/lib/content/lesson-meta";
 import {
   getLesson,
@@ -112,12 +118,7 @@ function Method() {
 function Characteristics() {
   return (
     <div className="space-y-4">
-      <p className="max-w-2xl">
-        A characteristic is a quality of the system, not a feature. &quot;Customers pay online&quot;
-        is a feature. &quot;Payment works during the lunch peak&quot; is a characteristic
-        (elasticity). The characteristics you select decide the style. Other names for the same
-        thing are non-functional requirements and quality attributes.
-      </p>
+      <p className="max-w-2xl">{characteristicsIntro}</p>
       <Card className="py-0">
         <Table>
           <TableHeader>
@@ -147,11 +148,7 @@ function Characteristics() {
 function Styles() {
   return (
     <div className="space-y-4">
-      <p className="max-w-2xl">
-        A style is the overall shape of the system. The first four styles are one deployment or a
-        few. The last four accept more complexity to get scale or resilience. No style is the best
-        one. Each is a different set of trade-offs.
-      </p>
+      <p className="max-w-2xl">{stylesIntro}</p>
       <p className="max-w-2xl text-muted-foreground">
         The bars show the level. The color shows what the level means for you: green is good, red is
         a cost. For cost, a high level is bad.
@@ -198,11 +195,7 @@ function Blocks() {
   return (
     <div className="space-y-8">
       <div className="max-w-2xl space-y-2">
-        <p>
-          Most designs use the same set of pieces. An architect knows what each piece does and, more
-          important, what it costs. No piece is free: each one adds a part that can fail and a
-          decision that you must defend.
-        </p>
+        <p>{blocksIntro}</p>
         <p>
           The same pieces are above the canvas in each kata and in the Scratchpad. Drag a piece to
           the canvas, or click it. Add a piece only when you can say which sentence of the problem

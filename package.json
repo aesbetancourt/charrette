@@ -14,7 +14,8 @@
     "fmt:check": "oxfmt --check",
     "knip": "knip",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export:epub": "tsx scripts/export-epub.mts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.106",
@@ -52,10 +53,12 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "fflate": "^0.8.4",
     "knip": "^6.46.1",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
     "tailwindcss": "4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   },
